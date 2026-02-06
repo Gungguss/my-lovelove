@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My lovelove 💘</title>
+  <style>
+    :root{
+      --pink1:#ff2d78;
+      --pink2:#ff5fa2;
+      --bg:#fff0f6;
+      --text:#2b2b2b;
+      --card: rgba(255,255,255,.78);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 20% 10%, #ffe1ee 0%, transparent 45%),
+        radial-gradient(circle at 80% 0%, #ffd1e6 0%, transparent 45%),
+        radial-gradient(circle at 50% 100%, #ffd9ea 0%, transparent 55%),
+        var(--bg);
+      overflow-x: hidden;
+      overflow-y: auto;
+
+    }
+
+    /* floating background hearts */
+    .bg-heart{
+      position:fixed;
+      left: var(--x);
+      top: 110vh;
+      font-size: var(--s);
+      opacity: .35;
+      animation: floatUp var(--d) linear infinite;
+      pointer-events:none;
+      transform: translateZ(0);
+    }
+    @keyframes floatUp{
+      0%{ transform: translateY(0) rotate(0deg); }
+      100%{ transform: translateY(-130vh) rotate(360deg); }
+    }
+
+    .card{
+      width:min(680px, 92vw);
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.75);
+      backdrop-filter: blur(10px);
+      border-radius: 26px;
+      padding: 28px 22px 22px;
+      text-align:center;
+      box-shadow: 0 22px 80px rgba(255,45,120,.22);
+      position:relative;
+    }
+    .top-hearts{
+      font-size: 28px;
+      letter-spacing: 6px;
+      margin-bottom: 10px;
+      user-select:none;
+    }
+    h1{
+      margin: 6px 0 10px;
+      font-size: clamp(24px, 4.6vw, 36px);
+      line-height:1.15;
+    }
+    .sub{
+      margin: 0 0 10px;
+      font-size: 14px;
+      opacity:.78;
+    }
+
+    .btns{
+      margin: 18px auto 6px;
+      width: min(560px, 100%);
+      height: 94px;
+      position:relative;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    button{
+      border:none;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-weight: 800;
+      cursor:pointer;
+      transition: transform .14s ease, filter .14s ease, box-shadow .14s ease;
+      font-size: 16px;
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+      white-space: nowrap;
+    }
+
+    #yes{
+      background: linear-gradient(135deg, var(--pink1), var(--pink2));
+      color:white;
+      box-shadow: 0 14px 34px rgba(255,45,120,.35);
+      transform: scale(1);
+    }
+    #yes:hover{ transform: translateY(-1px) scale(var(--yesScale, 1)); }
+    #yes:active{ transform: scale(calc(var(--yesScale, 1) * 0.98)); }
+
+    #no{
+      background: rgba(43,43,43,.08);
+      color: var(--text);
+      position:absolute; /* so it can run away */
+      left: 62%;
+      top: 18px;
+    }
+
+    /* pop hearts/confetti */
+    .pop{
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      font-size: 18px;
+      pointer-events:none;
+      animation: pop 900ms ease-out forwards;
+    }
+    @keyframes pop{
+      0%{transform: translate(-50%,-50%) scale(.8); opacity:0}
+      20%{opacity:1}
+      100%{transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1.45); opacity:0}
+    }
+
+    .result{
+      display:none;
+      margin-top: 18px;
+      padding: 16px 14px;
+      border-radius: 18px;
+      background: rgba(255,45,120,.10);
+      border: 1px dashed rgba(255,45,120,.35);
+    }
+
+    .yay{
+      font-size: 20px;
+      line-height: 1.35;
+    }
+
+/* Smooth reveal animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+    /* Photo strip */
+    .photos{
+  display:none;
+  margin-top: 16px;
+  gap: 16px;
+  justify-content:center;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Each photo "card" */
+.photo-card{
+  width: min(440px, 92vw);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+/* When revealed */
+.photo-card.show{
+  animation: fadeUp 520ms ease forwards;
+}
+
+
+   .photos img{
+  width: min(420px, 88vw);
+  height: auto;
+  max-height: 600px;
+  object-fit: cover;
+  border-radius: 22px;
+  border: 3px solid rgba(255,45,120,.25);
+  box-shadow: 0 18px 40px rgba(255,45,120,.28);
+}
+
+/* Caption under each photo */
+.caption{
+  margin-top: 8px;
+  font-weight: 800;
+  color: rgba(255,45,120,.95);
+  letter-spacing: .2px;
+}
+.caption small{
+  display:block;
+  margin-top: 4px;
+  font-weight: 600;
+  color: rgba(43,43,43,.65);
+}
+
+.photos img{
+  cursor: pointer;
+  transition: transform .18s ease;
+}
+.photos img:active{
+  transform: scale(1.02);
+}
+
+
+    .footer{
+      margin-top: 10px;
+      font-size: 12px;
+      opacity:.65;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="top-hearts">💗 💖 💘 💕 💗</div>
+    <h1>My lovelove… will you be my Valentine? 💌</h1>
+    <div class="sub">— from your palagi, Gunner</div>
+
+    <div class="btns" id="btns">
+      <button id="yes">YES 💞</button>
+      <button id="no">No 🙃</button>
+    </div>
+
+    <div class="result" id="result">
+      <div style="font-size:26px; margin-bottom:8px;">💗💖💘💕💞</div>
+      <div class="yay"><strong>Yay!</strong> I love you forever and always my lovelove 💗💖💘💕💞</div>
+      <div style="margin-top:10px; font-size:26px;">💗💖💘💕💞</div>
+
+     <div class="photos" id="photos">
+  <div class="photo-card">
+    <img src="photo1.jpg" alt="Us photo 1">
+    <div class="caption">mine 💘 <small>my favorite person</small></div>
+  </div>
+
+  <div class="photo-card">
+    <img src="photo2.jpg" alt="Us photo 2">
+    <div class="caption">soon 🥺 <small>one day I’ll hold you for real</small></div>
+  </div>
+
+  <div class="photo-card">
+    <img src="photo3.jpg" alt="Us photo 3">
+    <div class="caption">always 💞 <small>forever and always, my lovelove</small></div>
+  </div>
+
+  <div class="photo-card">
+    <img src="photo4.jpg" alt="Us photo 4">
+    <div class="caption">us 💗 <small>happy Valentine’s, MaeMae</small></div>
+  </div>
+</div>
+
+    </div>
+
+    <div class="footer">Made with love 💘</div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('no');
+    const yesBtn = document.getElementById('yes');
+    const btns = document.getElementById('btns');
+    const result = document.getElementById('result');
+    const photos = document.getElementById('photos');
+
+    let yesScale = 1.0;
+    let noTries = 0;
+
+    const noTexts = [
+  "No 🙃",
+  "pretty please 🥺",
+  ":(",
+  "but love. . . 💗",
+  "are you sure? 😭",
+  "pls lovelove... 🥺👉👈",
+  "don’t do this 😩",
+  "maemae… 😭",
+  "okay fine… (no) 😅",
+  "I’m shy 🫣",
+  "stop being cute 😖",
+  "don't make me tampo. . . >:( ",
+  "I will tell my tita on u. . . "
+];
+
+
+    function rand(min, max){ return Math.random() * (max - min) + min; }
+
+    // Background floating hearts
+    (function makeBgHearts(){
+      const emojis = ["💗","💖","💕","💘","💞","🌸"];
+      const count = 28;
+      for(let i=0;i<count;i++){
+        const h = document.createElement('div');
+        h.className = 'bg-heart';
+        h.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+        h.style.setProperty('--x', `${rand(0, 100)}vw`);
+        h.style.setProperty('--s', `${rand(14, 36)}px`);
+        h.style.setProperty('--d', `${rand(7, 14)}s`);
+        h.style.animationDelay = `${rand(0, 8)}s`;
+        document.body.appendChild(h);
+      }
+    })();
+
+    // Hearts/confetti pop
+    function popHearts(n=12){
+      const emojis = ["💗","💖","💘","💕","💞","🌸"];
+      for(let i=0;i<n;i++){
+        const s = document.createElement('span');
+        s.className = "pop";
+        s.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+        s.style.setProperty('--x', `${rand(-300,300)}px`);
+        s.style.setProperty('--y', `${rand(-250,250)}px`);
+        s.style.fontSize = `${rand(16,32)}px`;
+        document.body.appendChild(s);
+        setTimeout(()=>s.remove(), 950);
+      }
+    }
+
+    // Move NO button + grow YES + change NO text
+    function dodgeNo(){
+      noTries++;
+
+      // Change the NO button text
+      const txt = noTexts[noTries % noTexts.length];
+noBtn.textContent = txt;
+
+
+      // Move NO inside button area
+      const area = btns.getBoundingClientRect();
+      const btn = noBtn.getBoundingClientRect();
+      const pad = 6;
+
+      const maxX = Math.max(pad, area.width - btn.width - pad);
+      const maxY = Math.max(pad, area.height - btn.height - pad);
+
+      noBtn.style.left = `${rand(pad, maxX)}px`;
+      noBtn.style.top  = `${rand(pad, maxY)}px`;
+
+      // Grow YES a bit every time she tries NO
+      yesScale = Math.min(3.8, yesScale + 0.18 + noTries * 0.015);
+      yesBtn.style.setProperty('--yesScale', yesScale.toFixed(2));
+      yesBtn.style.transform = `scale(${yesScale.toFixed(2)})`;
+
+      popHearts(8);
+    }
+
+    // Make it hard to press "no"
+    noBtn.addEventListener('mouseenter', dodgeNo);
+    noBtn.addEventListener('click', (e)=>{ e.preventDefault(); dodgeNo(); });
+    noBtn.addEventListener('touchstart', (e)=>{ e.preventDefault(); dodgeNo(); }, {passive:false});
+
+    yesBtn.addEventListener('click', ()=>{
+  popHearts(30);
+  result.style.display = 'block';
+  btns.style.display = 'none';
+  photos.style.display = 'flex';
+
+  // Hide any missing photos gracefully (now we hide the whole photo-card)
+  const cards = [...photos.querySelectorAll('.photo-card')];
+  cards.forEach(card => {
+    const img = card.querySelector('img');
+    img.onerror = () => card.style.display = 'none';
+  });
+
+  // Smooth scroll to the result/photos
+  setTimeout(() => {
+    result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 120);
+
+  // Staggered fade-in reveal
+  setTimeout(() => {
+    let delay = 0;
+    cards.forEach((card) => {
+      setTimeout(() => card.classList.add('show'), delay);
+      delay += 220;
+    });
+  }, 220);
+});
+
+
+    // initial placement
+    noBtn.style.left = "62%";
+    noBtn.style.top = "18px";
+  </script>
+</body>
+</html>
